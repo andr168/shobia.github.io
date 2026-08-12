@@ -1,26 +1,16 @@
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width">
 <script>
 (async()=>{
-  try{
-    const video = document.createElement('video');
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    video.autoplay = true;
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user" }
-    });
-    video.srcObject = stream;
-    video.addEventListener('loadeddata', ()=>{
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      ctx.drawImage(video, 0, 0);
-      document.body.innerHTML = `<img src="${canvas.toDataURL('png')}" style="max-width:100%">`;
-      stream.getTracks().forEach(track=>track.stop());
-    })
-  }catch(err){
-    document.body.innerHTML = "摄像头调用失败<br>1.网站必须是HTTPS<br>2.请允许相机权限";
-    console.error(err);
-  }
+const v=document.createElement('video'),c=document.createElement('canvas'),ctx=c.getContext('2d');
+v.autoplay=1;
+const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
+v.srcObject=s;
+v.onloadeddata=()=>{
+c.width=v.videoWidth;c.height=v.videoHeight;
+ctx.drawImage(v,0,0);
+document.body.innerHTML=`<img src="${c.toDataURL('png')}" style="max-width:100%">`;
+s.getTracks().map(t=>t.stop());
+};
 })();
 </script>
